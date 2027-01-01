@@ -85,6 +85,47 @@ shell:
 opencode api websearch.providers
 ```
 
+### Standalone search tool
+
+With an API key configured, the plugin registers the standalone `staan_search`
+tool by default alongside the built-in provider. To disable only the standalone
+tool, set the plugin option `searchTool` to `false` alongside your existing API key:
+
+```jsonc
+{
+  "plugins": [{
+    "package": "github:knox/opencode-staan-websearch",
+    "options": {
+      "apiKey": "{file:~/.secrets/staan-api-key}",
+      "searchTool": false
+    }
+  }]
+}
+```
+
+Use the tool for a Staan search with per-request options: `query` is required; `market`,
+`extraSnippets`, `maxSnippets`, and `minScore` are optional. The standalone tool
+defaults to a fast search without extra passages. Set `extraSnippets` to `true`
+to include scored passages separately from the result previews. It returns up to
+10 sources and marks truncated output. It does not request full pages.
+
+Before sending a query, the tool checks the `websearch` permission using the
+query as the resource. Existing `websearch` approvals and denials apply to it,
+including saved approvals.
+
+**Important:** `staan_search` is independent of the built-in websearch provider.
+Setting `websearch` to `false` or denying Staan via a `websearch.use` provider
+policy does **not** disable this standalone tool. To disable it, set
+`searchTool` to `false` as above, deny the `staan_search` permission action for
+all resources, or disable the plugin. The built-in provider continues to use its
+existing settings.
+
+```json
+{
+  "permissions": [{ "action": "staan_search", "resource": "*", "effect": "deny" }]
+}
+```
+
 ## Configuration
 
 ### Plugin options
@@ -124,6 +165,7 @@ The supported options are:
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `apiKey` | string | — | API key reference such as `{file:~/.secrets/staan-api-key}` or `{env:STAAN_API_KEY}`; never a raw key in config |
+| `searchTool` | boolean | `true` | Register the standalone `staan_search` tool; set to `false` to disable it |
 | `market` | string | `en-gb` | Search market; see the supported markets below |
 | `extraSnippets` | boolean | `true` | Request scored passages from each result |
 | `fullContent` | `false`, `"markdown"`, or `"html"` | `false` | Request full pages as `markdown` or `html`; `false` disables full-page content |

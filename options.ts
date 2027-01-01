@@ -46,6 +46,14 @@ function record(value: unknown): Record<string, unknown> {
     : {}
 }
 
+/** The standalone tool can be disabled independently of the built-in provider. */
+export function readSearchToolEnabled(pluginOptions: unknown): boolean {
+  const value = record(pluginOptions).searchTool
+  if (value === undefined) return true
+  if (typeof value !== "boolean") throw new Error("Staan: searchTool muss true oder false sein.")
+  return value
+}
+
 function booleanValue(value: unknown, name: string): boolean | undefined {
   if (value === undefined) return undefined
   if (typeof value === "boolean") return value
@@ -179,7 +187,7 @@ export function readOptions(pluginOptions: unknown, env: Environment = process.e
 export function requestBody(query: string, options: StaanOptions): Record<string, unknown> {
   const q = query.trim()
   if (!q) throw new Error("Staan: Die Suchanfrage darf nicht leer sein.")
-  if (q.length > 400) throw new Error("Staan: Die Suchanfrage ist auf 400 Zeichen begrenzt.")
+  if ([...q].length > 400) throw new Error("Staan: Die Suchanfrage ist auf 400 Zeichen begrenzt.")
   return {
     q,
     market: options.market,

@@ -97,6 +97,11 @@ test("lehnt ungültige Optionen und leere Anfragen ab", () => {
   assert.throws(() => requestBody("  ", DEFAULT_OPTIONS), /leer/)
 })
 
+test("begrenzt Suchanfragen auf 400 Unicode-Codepunkte", () => {
+  assert.equal(requestBody("😀".repeat(400), DEFAULT_OPTIONS).q, "😀".repeat(400))
+  assert.throws(() => requestBody("😀".repeat(401), DEFAULT_OPTIONS), /400/)
+})
+
 test("accepts all markets documented by Staan", () => {
   assert.deepEqual(MARKETS, [
     "fr-fr",
