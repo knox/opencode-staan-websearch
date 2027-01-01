@@ -1,0 +1,61 @@
+{
+  "_fixture": "Doku-basiertes Testfixture, keine live verifizierte API-Antwort",
+  "search_id": "fixture-only",
+  "query": {
+    "q": "fixture",
+    "market": "de-de",
+    "count": 10,
+    "offset": 0,
+    "safesearch": "off"
+  },
+  "web": {
+    "results": [
+      {
+        "title": "Volltext hat Vorrang",
+        "url": "https://example.com/full",
+        "snippet": "Original-Snippet",
+        "hostname": "example.com",
+        "extra_snippets": [{ "chunk": "Chunk, der nicht verwendet wird", "score": 0.9 }],
+        "full_content": { "text": "# Volltext\n\nDer vollständige Inhalt.", "format": "markdown", "length": 42 },
+        "published_date": "2024-08-25T15:00:00Z"
+      },
+      {
+        "url": "https://example.org/chunks",
+        "snippet": "Original-Snippet",
+        "hostname": "chunks.example",
+        "extra_snippets": [
+          { "chunk": "Erster relevanter Abschnitt", "score": 0.91 },
+          { "chunk": "Zweiter relevanter Abschnitt", "score": 0.78 }
+        ]
+      },
+      {
+        "title": "Nur Snippet",
+        "url": "https://example.net/snippet",
+        "snippet": "Der Preview-Text",
+        "hostname": "example.net"
+      },
+      {
+        "title": "Leere URL wird entfernt",
+        "url": "",
+        "snippet": "Nicht übergeben",
+        "hostname": "empty.example"
+      },
+      {
+        "title": "Nicht-HTTP-URL wird entfernt",
+        "url": "javascript:alert(1)",
+        "snippet": "Nicht übergeben",
+        "hostname": "unsafe.example"
+      },
+      {
+        "url": "https://url-fallback.example/path",
+        "snippet": "Titel und Hostname fehlen"
+      },
+      { "title": "Treffer 7", "url": "https://example.com/7", "snippet": "7", "hostname": "example.com" },
+      { "title": "Treffer 8", "url": "https://example.com/8", "snippet": "8", "hostname": "example.com" },
+      { "title": "Treffer 9", "url": "https://example.com/9", "snippet": "9", "hostname": "example.com" },
+      { "title": "Treffer 10", "url": "https://example.com/10", "snippet": "10", "hostname": "example.com" },
+      { "title": "Treffer 11", "url": "https://example.com/11", "snippet": "11", "hostname": "example.com" },
+      { "title": "Treffer 12", "url": "https://example.com/12", "snippet": "12", "hostname": "example.com" }
+    ]
+  }
+}

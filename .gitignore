@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+bun.lock
+.DS_Store
+
+# Secrets and local configuration
+auth.json
+.env
+.env.*
+*.key
+*.pem
+*.p12
+opencode.local.json
+service.json
