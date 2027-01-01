@@ -28,7 +28,7 @@ export type StaanOptions = {
 
 export const DEFAULT_OPTIONS: StaanOptions = {
   market: "en-gb",
-  extraSnippets: true,
+  extraSnippets: false,
   fullContent: false,
   maxSnippets: 5,
   minScore: 0.1,
@@ -117,7 +117,9 @@ export function readApiKey(pluginOptions: unknown, env: Environment = process.en
 
 function enrichmentDefaults(value: unknown): ModeDefaults {
   const mode = typeof value === "string" ? value.trim().toLowerCase() : value
-  if (mode === undefined || mode === "") return { extraSnippets: true, fullContent: false }
+  if (mode === undefined || mode === "") {
+    return { extraSnippets: DEFAULT_OPTIONS.extraSnippets, fullContent: DEFAULT_OPTIONS.fullContent }
+  }
   if (!["none", "snippets", "markdown", "html", "full"].includes(mode as EnrichMode)) {
     throw new Error("STAAN_ENRICH_MODE muss none, snippets, markdown, html oder full sein.")
   }

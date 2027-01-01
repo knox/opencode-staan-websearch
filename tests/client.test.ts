@@ -7,7 +7,7 @@ import { searchWeb } from "../client.ts"
 import { DEFAULT_OPTIONS } from "../options.ts"
 
 const fixture = JSON.parse(readFileSync(new URL("../fixtures/staan-search.json", import.meta.url), "utf8"))
-const options = { ...DEFAULT_OPTIONS, timeoutMs: 100 }
+const options = { ...DEFAULT_OPTIONS, extraSnippets: true, timeoutMs: 100 }
 
 function assertHttpError(
   error: unknown,

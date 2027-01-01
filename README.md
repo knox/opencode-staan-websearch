@@ -5,9 +5,11 @@
 Use [Staan](https://staan.ai/products/web-search-for-ai) web search for AI, built and hosted in Europe, with the built-in `websearch` tool in
 [OpenCode v2](https://opencode.ai/).
 
-The plugin connects directly to Staan
-and returns up to 10 results with source links and relevant passages. It can
-also request full pages in Markdown or HTML.
+Both `websearch` and the standalone `staan_search` tool return up to 10 results
+with source links and search previews by default. Both can request scored
+passages; the provider for `websearch` can also request full pages in Markdown
+or HTML. The plugin does not manage Staan usage or API keys. See the
+[roadmap](ROADMAP.md) for open work.
 
 ## Installation
 
@@ -103,11 +105,13 @@ tool, set the plugin option `searchTool` to `false` alongside your existing API 
 }
 ```
 
-Use the tool for a Staan search with per-request options: `query` is required; `market`,
-`extraSnippets`, `maxSnippets`, and `minScore` are optional. The standalone tool
-defaults to a fast search without extra passages. Set `extraSnippets` to `true`
-to include scored passages separately from the result previews. It returns up to
-10 sources and marks truncated output. It does not request full pages.
+Use the tool for a Staan search with per-request options: `query` is required;
+`market`, `extraSnippets`, `maxSnippets`, and `minScore` are optional.
+Set `extraSnippets` to `true` to include scored passages separately from the
+result previews. The tool marks truncated output.
+
+Use `site:` or `-site:` in the query to include or exclude a domain with either
+search tool.
 
 Before sending a query, the tool checks the `websearch` permission using the
 query as the resource. Existing `websearch` approvals and denials apply to it,
@@ -167,7 +171,7 @@ The supported options are:
 | `apiKey` | string | — | API key reference such as `{file:~/.secrets/staan-api-key}` or `{env:STAAN_API_KEY}`; never a raw key in config |
 | `searchTool` | boolean | `true` | Register the standalone `staan_search` tool; set to `false` to disable it |
 | `market` | string | `en-gb` | Search market; see the supported markets below |
-| `extraSnippets` | boolean | `true` | Request scored passages from each result |
+| `extraSnippets` | boolean | `false` | Request scored passages from each result |
 | `fullContent` | `false`, `"markdown"`, or `"html"` | `false` | Request full pages as `markdown` or `html`; `false` disables full-page content |
 | `maxSnippets` | integer | `5` | Maximum passages per result, from 1 to 10; applies when `extraSnippets` is enabled |
 | `minScore` | number | `0.1` | Minimum passage relevance score, from 0 to 1; applies when `extraSnippets` is enabled |
@@ -186,18 +190,23 @@ environment-only via `STAAN_DEBUG=1`.
 | --- | --- | --- |
 | `STAAN_API_KEY` | — | Fallback API key when the plugin option `apiKey` is not configured |
 | `STAAN_MARKET` | `en-gb` | Search market, for example `en-gb`, `de-de`, or `fr-fr` |
-| `STAAN_EXTRA_SNIPPETS` | `true` | Request scored passages from each result |
+| `STAAN_EXTRA_SNIPPETS` | `false` | Request scored passages from each result |
 | `STAAN_FULL_CONTENT` | `false` | Request full pages as `markdown` or `html`, or use `false` to disable |
 | `STAAN_MAX_SNIPPETS` | `5` | Maximum passages per result, from 1 to 10 |
 | `STAAN_MIN_SCORE` | `0.1` | Minimum passage relevance score, from 0 to 1 |
 | `STAAN_TIMEOUT_MS` | `15000` | Total timeout in milliseconds, including one retry on HTTP 429; from 1 to 120000 |
 | `STAAN_DEBUG` | off | Set to `1` for metadata-only debug logs |
-| `STAAN_ENRICH_MODE` | `snippets` | Shorthand for enrichment: `none`, `snippets`, `markdown`, `html`, or `full` (an alias for `markdown`) |
+| `STAAN_ENRICH_MODE` | `none` | Shorthand for enrichment: `none`, `snippets`, `markdown`, `html`, or `full` (an alias for `markdown`) |
 
-Supported markets are `fr-fr`, `de-de`, `en-us`, `en-gb`, `en-fr`, `en-ca`, `en-au`, `en-in`, `en-ie`, `en-nz`, `en-za`, and `en-sg`.
 `STAAN_ENRICH_MODE` sets defaults for passages and full pages when those
 settings are not specified individually through plugin options or their
 corresponding environment variables.
+
+### Supported markets
+
+The plugin supports the 12 markets listed in the [Staan API reference](https://docs.staan.ai/api):
+`fr-fr`, `de-de`, `en-us`, `en-gb`, `en-fr`, `en-ca`, `en-au`, `en-in`, `en-ie`,
+`en-nz`, `en-za`, and `en-sg`.
 
 ## Data flow
 

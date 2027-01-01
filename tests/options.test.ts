@@ -5,7 +5,7 @@ import { DEFAULT_OPTIONS, MARKETS, readApiKey, readOptions, requestBody } from "
 test("verwendet die vereinbarten Standardwerte", () => {
   const options = readOptions({}, {})
   assert.equal(options.market, "en-gb")
-  assert.equal(options.extraSnippets, true)
+  assert.equal(options.extraSnippets, false)
   assert.equal(options.fullContent, false)
   assert.equal(options.maxSnippets, 5)
   assert.equal(options.minScore, 0.1)
@@ -14,10 +14,24 @@ test("verwendet die vereinbarten Standardwerte", () => {
   assert.deepEqual(requestBody("  OpenCode  ", options), {
     q: "OpenCode",
     market: "en-gb",
-    extra_snippets: true,
-    max_snippets: 5,
-    min_score: 0.1,
+    extra_snippets: false,
   })
+})
+
+test("Anreicherung bleibt ausdrücklich wählbar", () => {
+  for (const options of [
+    readOptions({ extraSnippets: true }, {}),
+    readOptions({}, { STAAN_EXTRA_SNIPPETS: "true" }),
+    readOptions({}, { STAAN_ENRICH_MODE: "snippets" }),
+  ]) {
+    assert.equal(options.extraSnippets, true)
+    assert.deepEqual(requestBody("Test", options), {
+      q: "Test", market: "en-gb", extra_snippets: true, max_snippets: 5, min_score: 0.1,
+    })
+  }
+  assert.equal(readOptions({}, { STAAN_ENRICH_MODE: "" }).extraSnippets, false)
+  assert.equal(readOptions({}, { STAAN_ENRICH_MODE: "markdown" }).fullContent, "markdown")
+  assert.equal(readOptions({}, { STAAN_ENRICH_MODE: "markdown" }).extraSnippets, true)
 })
 
 test("liest den API-Key aus Plugin-Options vor der Environment", () => {
