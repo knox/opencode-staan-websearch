@@ -1,5 +1,7 @@
 # Staan Web Search for OpenCode
 
+[![Unit Tests](https://github.com/knox/opencode-staan-websearch/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/knox/opencode-staan-websearch/actions/workflows/unit-tests.yml)
+
 Use [Staan](https://staan.ai/products/web-search-for-ai) web search for AI, built and hosted in Europe, with the built-in `websearch` tool in
 [OpenCode v2](https://opencode.ai/).
 
